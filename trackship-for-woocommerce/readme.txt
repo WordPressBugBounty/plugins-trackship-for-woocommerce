@@ -4,7 +4,7 @@ Tags: parcel tracking, delivery tracking, tracking page, delivery notifications,
 Requires at least: 6.2
 Tested up to: 7.2.0
 Requires PHP: 7.4
-Stable tag: 2.1.1
+Stable tag: 2.1.2
 WC requires at least: 5.0
 WC tested up to: 11.3.2
 License: GPLv2
@@ -47,7 +47,7 @@ TrackShip auto-tracks shipments with more than 1,000 carriers worldwide. A selec
 * **Southeast Asia & Oceania** — Singapore Post, Pos Malaysia, J&T Express, Ninja Van, Thailand Post, Australia Post, New Zealand Post
 * **Middle East & Africa** — Aramex, Emirates Post, Israel Post, PTT, South African Post Office
 
-[See the complete carrier list](https://trackship.com/shipping-providers/). If yours is missing, [request it here](https://feedback.zorem.com/trackship).
+[See the complete carrier list](https://trackship.com/shipping-providers/). If yours is missing, [suggest a shipping carrier](https://my.trackship.com/feedback/suggest-a-shipping-carrier).
 
 = Who Uses TrackShip =
 
@@ -144,7 +144,7 @@ You can trigger these orders to TrackShip by using the [Get Shipment Status](htt
 TrackShip checks the shipment status with the shipping providers APIs every 2-4 hours. We check for updates more often once the package is in the "unknown" status, until the first tracking event is received from the providers API and when the shipment is out for delivery.
 
 = Which shipping providers (carriers) do you support? =
-TrackShip supports 1000+ [shipping providers](https://trackship.com/shipping-providers/) around the globe. If you cannot find your carrier on the supported shipping providers list, you can [suggest one here](https://feedback.zorem.com/trackship).
+TrackShip supports 1000+ [shipping providers](https://trackship.com/shipping-providers/) around the globe. If you cannot find your carrier on the supported shipping providers list, you can [suggest a shipping carrier](https://my.trackship.com/feedback/suggest-a-shipping-carrier).
 
 = Do you show the shipment status for orders on WooCommerce admin? =
 Yes, TrackShip adds a Shipment Status column on your orders admin and displays the shipment tracking status, last update date, and the Est Delivery Date for every order that you shipped after connecting your store.
@@ -168,6 +168,12 @@ No. You can fully test out TrackShip and all the features with the free trial Tr
 6. Shipping and delivery analytics: delivery times, carrier performance and where shipments go wrong, filterable by time range, status or carrier.
 
 == Changelog ==
+= 2.1.2 - 2026-12-28 =
+* Fix - The "Est. delivery Today" label is now worked out in the store's own timezone. Stores behind UTC saw tomorrow's delivery labelled "Today" from late afternoon onwards, and stores ahead of UTC did not get the label on the day itself.
+* Fix - The customizer icon beside a shipment status email can now be opened while that notification is switched off, so the email can be designed before it is turned on.
+* Fix - In the tracking widget, a long estimated delivery date no longer squeezes the Overview and Journey tabs into a vertical stack. The tabs keep their shape and move to their own line when there is not enough width, and the date itself is set slightly smaller so it fits beside them more often. This affects translations too, whose delivery-date label is often longer than the English one.
+* Fix - With WPML, the Track link in a shipment status email now opens the tracking page in the language the order was placed in. The link was always built from the page chosen in the settings, so a translated email carried a link to the default-language page. Reported by WPML.
+
 = 2.1.1 - 2026-12-11 =
 * Security - Improved how the TrackShip Analytics report builds its data request. The provider, shipment status and date values taken from the page address are now escaped before the request is built, so a crafted link can no longer add anything of its own to a request that carries a signed-in administrator's credentials.
 * Security - Improved the AI Assistant connection screen. It now carries a WordPress nonce tied to the account it was drawn for, acts only on answers from that account, and refuses cross-site submissions, so a crafted page can no longer use a signed-in store manager’s browser to approve an AI app on their behalf. Stores that never switched the AI Assistant on were not affected.
@@ -245,5 +251,5 @@ No. You can fully test out TrackShip and all the features with the free trial Tr
 For a complete changelog history, please visit our [documentation](https://docs.trackship.com/docs/trackship-for-woocommerce/changelog/).
 
 == Upgrade Notice ==
-= 2.1.1 =
-Adds an optional Klaviyo private API key. If your Klaviyo public API key is restricted to specific domains, shipment events were being rejected; entering a private key sends them through Klaviyo’s authenticated API instead.
+= 2.1.2 =
+Fixes the "Est. delivery Today" label, which was worked out in UTC instead of the store’s own timezone, and, on WPML sites, the Track link in a translated shipment email, which opened the tracking page in the site’s default language.
